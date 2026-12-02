@@ -1,7 +1,16 @@
+import { Suspense } from "react";
 import { auth } from "@clerk/nextjs/server";
 import SocialShare from "./SocialShare";
 
-export default async function SocialSharePage() {
+async function ProtectedSocialShare() {
   await auth.protect();
   return <SocialShare />;
+}
+
+export default function SocialSharePage() {
+  return (
+    <Suspense fallback={<div>Loading Social Share...</div>}>
+      <ProtectedSocialShare />
+    </Suspense>
+  );
 }
