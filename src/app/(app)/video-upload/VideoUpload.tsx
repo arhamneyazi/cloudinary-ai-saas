@@ -18,7 +18,6 @@ export default function VideoUpload() {
     e.preventDefault();
 
     if (!file) return;
-
     if (file.size > MAX_FILE_SIZE) {
       //Add notification
       alert("File size exceeds the 70 MB limit.");

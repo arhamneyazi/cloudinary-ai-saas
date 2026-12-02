@@ -38,7 +38,7 @@ export default function SocialShare() {
     formData.append("file", file);
 
     try {
-      const response = await fetch("/api/upload", {
+      const response = await fetch("/api/image-upload", {
         method: "POST",
         body: formData,
       });
