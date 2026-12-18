@@ -8,5 +8,5 @@ export interface Video {
   duration: number;
   createdAt: Date;
   updatedAt: Date;
-  userId: string;
+  userId: string | null;
 }
